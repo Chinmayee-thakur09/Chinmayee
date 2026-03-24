@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Bank Login - Your Bank</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="bank-header">
+                <h1>🏦 Your Bank</h1>
+                <p class="tagline">Secure Banking Portal</p>
+            </div>
+
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="accountNumber">Account Number</label>
+                    <input 
+                        type="text" 
+                        id="accountNumber" 
+                        name="accountNumber" 
+                        placeholder="Enter your account number"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-field">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            placeholder="Enter your password"
+                            required
+                        >
+                        <button type="button" class="toggle-password" onclick="togglePassword()">
+                            👁️
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="mfa">2FA Code (from your authenticator app)</label>
+                    <input 
+                        type="text" 
+                        id="mfa" 
+                        name="mfa" 
+                        placeholder="Enter 6-digit code"
+                        maxlength="6"
+                        pattern="[0-9]{6}"
+                    >
+                </div>
+
+                <div class="form-group checkbox">
+                    <input type="checkbox" id="rememberMe" name="rememberMe">
+                    <label for="rememberMe">Remember this device (not recommended for shared computers)</label>
+                </div>
+
+                <button type="submit" class="login-btn">Sign In</button>
+
+                <div id="errorMessage" class="error-message"></div>
+                <div id="successMessage" class="success-message"></div>
+            </form>
+
+            <div class="login-footer">
+                <a href="#forgot">Forgot Password?</a>
+                <span class="divider">|</span>
+                <a href="#enroll">Enroll Now</a>
+            </div>
+
+            <div class="security-notice">
+                <p>🔒 <strong>Security Notice:</strong> Never share your password or 2FA code with anyone.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>
